@@ -109,6 +109,12 @@ triage (core or plugin, fix or workaround), versions and code. The procedure for
 is in the [contributing skill](.agents/skills/mcpp-ide-contributing/SKILL.md). Questions go to the
 [forum](https://forum.d2learn.org/category/20).
 
+| maintainer | components primarily maintained |
+|---|---|
+| [@Sunrisepeak](https://github.com/Sunrisepeak) | primary maintainer of the project: the backend and every plugin |
+| [@helantianshen](https://github.com/helantianshen) | [`mcpp-clion`](mide-plugins/clion/README.md) |
+| [apply to become a maintainer](https://github.com/mcpp-community/mcpp-ide/issues/new?template=maintainer-application.yml) | [the role, the path to it, and how to apply](docs/maintainers.md) |
+
 ## License
 
 [Apache-2.0](LICENSE)
