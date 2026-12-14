@@ -7,12 +7,17 @@
 # system starting the bundle.
 set -euo pipefail
 package="$1" prefix="$2"
+case "$(uname -s)" in Linux) os=linux ;; Darwin) os=macos ;; *) os=windows ;; esac
 dir="$(mktemp -d)"
 trap 'rm -rf "$dir"' EXIT
-unzip -q "$package" -d "$dir"
+if [ "$os" = windows ]; then
+    # Git Bash may lack unzip, and its tar may shadow Windows' ZIP-capable bsdtar.
+    "$(cygpath -S)/tar.exe" -xf "$package" -C "$dir"
+else
+    unzip -q "$package" -d "$dir"
+fi
 root="$dir/$prefix"
 
-case "$(uname -s)" in Linux) os=linux ;; Darwin) os=macos ;; *) os=windows ;; esac
 case "$(uname -m)" in x86_64|amd64|AMD64) arch=x86_64 ;; aarch64|arm64|ARM64) arch=aarch64 ;; *) arch="$(uname -m)" ;; esac
 exe=""; [ "$os" = windows ] && exe=".exe"
 
